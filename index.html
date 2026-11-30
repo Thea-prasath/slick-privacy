@@ -39,7 +39,7 @@
 </header>
 
 <main>
-<p class="mut">Effective from 27 November 2026. Updated 29 November 2026.</p>
+<p class="mut">Effective from 27 November 2026. Updated 30 November 2026.</p>
 
 <!-- ======================= ENGLISH ======================= -->
 <section id="en">
@@ -52,17 +52,21 @@
     <li><b>Mobile number</b> – to sign you in with a one-time SMS code. There are no passwords.</li>
     <li><b>Name</b> (or shop name, in Slick Partner) – shown on your orders and deliveries.</li>
     <li><b>Language</b> (English or Tamil).</li>
+    <li><b>Notification token</b> – a device ID from <b>Google Firebase Cloud Messaging</b>, so we can tell you about your order (or, in Slick Partner, about new jobs). It is deleted when you sign out or delete your account.</li>
   </ul>
   <h3>Slick (customers)</h3>
   <ul>
     <li><b>Delivery address</b> – where your order goes, and, when you tap “Use my current location”, that spot on the map. We use it to work out the delivery distance and to guide the rider. We never track you in the background.</li>
     <li><b>Orders</b> – dishes, items, quantities, estimated and final amounts, delivery time, and whether you pay the rider by cash or UPI at the door. We do not see or store card or bank details.</li>
     <li><b>Dishes you share</b> in Community – the photo you take or choose, your text, rating and name. These are visible to other Slick users. Reports you make about posts are stored too.</li>
+    <li><b>Service area check</b> – each time you open Slick, the phone's location is checked once to see if you are within our delivery area (10 km of Dharapuram bus stand). If you are outside it, we keep your mobile number and that spot on a waitlist so we can tell you when Slick reaches your area; it is removed when you come into the area or delete your account.</li>
     <li>Your basket, headcounts and cooking progress are kept <b>only on your phone</b>.</li>
   </ul>
   <h3>Slick Partner (shops and riders)</h3>
   <ul>
     <li>Whether you use the app as a shop or a rider, and the orders you accept, pack or deliver.</li>
+    <li><b>Shop location</b> – saved once when the shop taps “Set shop location”, and shown to the rider who picks up from that shop.</li>
+    <li><b>Rider location</b> – read once, only when a rider marks an order as not delivered, to check they reached the customer's address.</li>
   </ul>
 
   <h2>Phone permissions</h2>
@@ -70,7 +74,7 @@
     <li><b>Camera / photos</b> (Slick): only when you choose to share a dish photo.</li>
     <li><b>Phone dialer and maps</b> (Slick Partner): open only when you tap Call or Navigate.</li>
   </ul>
-  <p>We read your location only when you tap “Use my current location” on your address (customers) or “Set shop location” (shops), never in the background. Slick does not use the microphone. Chat with Slick answers on your phone; what you type in it is not sent to us. We do not use your contacts. There are no ads and no advertising or analytics trackers in either app.</p>
+  <p>We read your location only when you tap “Use my current location” on your address or open Slick (customers) or “Set shop location” (shops), or when a rider marks an order as not delivered, never in the background. Notifications are shown only if you allow them. Slick does not use the microphone. Chat with Slick answers on your phone; what you type in it is not sent to us. We do not use your contacts. There are no ads and no advertising or analytics trackers in either app.</p>
 
   <h2>How we use it</h2>
   <ul>
@@ -83,7 +87,7 @@
   <ul>
     <li><b>Partner shops</b> see the items in your order and the delivery area so they can price it; the shop that packs it sees the same. Shops don't see your name, number or street.</li>
     <li>The <b>rider</b> delivering it sees your name, the phone number you signed in with, your address and the amount to collect, and checks the delivery OTP. Your number and street are shown only to the rider who takes your order. You see the rider's number while they are on the way.</li>
-    <li>Our data is stored with <b>Supabase</b> (cloud database and sign-in) and SMS codes are sent through an SMS provider. They process it only to run the service.</li>
+    <li>Our data is stored with <b>Supabase</b> (cloud database and sign-in), notifications are delivered by <b>Google Firebase Cloud Messaging</b>, and SMS codes are sent through an SMS provider. They process it only to run the service.</li>
   </ul>
   <p>We do not sell your data or share it with advertisers.</p>
 
@@ -91,7 +95,7 @@
   <p>Data is sent over encrypted connections (HTTPS). Each person can read only their own profile and orders; access rules are enforced on the server.</p>
 
   <h2>How long we keep it</h2>
-  <p>As long as you have an account. When you delete your account, your details are deleted and your past orders are kept without them (see below).</p>
+  <p>As long as you have an account. When you delete your account, your details are deleted and your past orders are kept without them (see below). The map spot of your past orders is kept 30 days after deletion, in case a delivery needs checking, and then erased.</p>
 
   <h2 id="delete">Delete your account</h2>
   <div class="note">
@@ -122,17 +126,21 @@
     <li><b>மொபைல் எண்</b> – ஒருமுறை SMS குறியீட்டின் மூலம் உள்நுழைய. கடவுச்சொல் இல்லை.</li>
     <li><b>பெயர்</b> (Slick Partner-ல் கடையின் பெயர்) – ஆர்டர்களிலும் டெலிவரிகளிலும் காட்டப்படும்.</li>
     <li><b>மொழி</b> (ஆங்கிலம் அல்லது தமிழ்).</li>
+    <li><b>அறிவிப்பு டோக்கன்</b> – உங்கள் ஆர்டர் பற்றி (Slick Partner-ல் புதிய வேலைகள் பற்றி) தெரிவிக்க <b>Google Firebase Cloud Messaging</b> தரும் சாதன அடையாளம். வெளியேறும்போதோ கணக்கை நீக்கும்போதோ நீக்கப்படும்.</li>
   </ul>
   <h3>Slick (வாடிக்கையாளர்கள்)</h3>
   <ul>
     <li><b>டெலிவரி முகவரி</b>.</li>
     <li><b>ஆர்டர்கள்</b> – உணவுகள், பொருட்கள், அளவுகள், மதிப்பீடு மற்றும் இறுதித் தொகை, டெலிவரி நேரம், வாசலில் ரைடரிடம் பணமாகவா UPI-யாகவா செலுத்துகிறீர்கள். கார்டு / வங்கி விவரங்களை நாங்கள் பார்ப்பதோ சேமிப்பதோ இல்லை.</li>
     <li><b>Community-ல் நீங்கள் பகிரும் உணவுகள்</b> – புகைப்படம், உங்கள் எழுத்து, மதிப்பீடு, பெயர். இவை மற்ற Slick பயனர்களுக்குத் தெரியும். நீங்கள் செய்யும் புகார்களும் சேமிக்கப்படும்.</li>
+    <li><b>சேவைப் பகுதி சரிபார்ப்பு</b> – Slick-ஐத் திறக்கும் ஒவ்வொரு முறையும், நீங்கள் எங்கள் டெலிவரி பகுதிக்குள் (தாராபுரம் பேருந்து நிலையத்திலிருந்து 10 கி.மீ.) இருக்கிறீர்களா என போனின் இருப்பிடம் ஒருமுறை சரிபார்க்கப்படும். பகுதிக்கு வெளியே இருந்தால், Slick உங்கள் பகுதிக்கு வரும்போது தெரிவிக்க உங்கள் மொபைல் எண்ணையும் அந்த இடத்தையும் காத்திருப்புப் பட்டியலில் வைத்திருப்போம்; நீங்கள் பகுதிக்குள் வந்தாலோ கணக்கை நீக்கினாலோ அது நீக்கப்படும்.</li>
     <li>உங்கள் கூடை, ஆட்களின் எண்ணிக்கை, சமையல் முன்னேற்றம் <b>உங்கள் போனில் மட்டுமே</b> இருக்கும்.</li>
   </ul>
   <h3>Slick Partner (கடைகள், ரைடர்கள்)</h3>
   <ul>
     <li>நீங்கள் கடையாகவா ரைடராகவா பயன்படுத்துகிறீர்கள், நீங்கள் ஏற்கும் / பேக் செய்யும் / டெலிவரி செய்யும் ஆர்டர்கள்.</li>
+    <li><b>கடையின் இடம்</b> – “கடையின் இடத்தை அமை” தட்டும்போது ஒருமுறை சேமிக்கப்படும்; அந்தக் கடையில் எடுக்க வரும் ரைடருக்குக் காட்டப்படும்.</li>
+    <li><b>ரைடரின் இடம்</b> – ரைடர் ஒரு ஆர்டரை “டெலிவரி ஆகவில்லை” எனக் குறிக்கும்போது மட்டும் ஒருமுறை, அவர் வாடிக்கையாளர் முகவரிக்குச் சென்றாரா எனச் சரிபார்க்க.</li>
   </ul>
 
   <h2>போன் அனுமதிகள்</h2>
@@ -140,7 +148,7 @@
     <li><b>கேமரா / புகைப்படங்கள்</b> (Slick): நீங்கள் உணவுப் புகைப்படம் பகிர விரும்பும்போது மட்டும்.</li>
     <li><b>டயலர், மேப்ஸ்</b> (Slick Partner): நீங்கள் Call அல்லது Navigate அழுத்தும்போது மட்டும்.</li>
   </ul>
-  <p>முகவரியில் “என் தற்போதைய இடத்தைப் பயன்படுத்து” (வாடிக்கையாளர்) அல்லது “கடையின் இடத்தை அமை” (கடை) தட்டும்போது மட்டுமே உங்கள் இருப்பிடத்தைப் படிக்கிறோம், பின்னணியில் ஒருபோதும் இல்லை. டெலிவரி தூரத்தைக் கணக்கிடவும் ரைடருக்கு வழி காட்டவும் மட்டுமே அது. Slick மைக்ரோஃபோனைப் பயன்படுத்துவதில்லை. Slick சாட் உங்கள் போனிலேயே பதில் சொல்கிறது; அதில் நீங்கள் தட்டச்சு செய்வது எங்களுக்கு அனுப்பப்படுவதில்லை. உங்கள் தொடர்புகளை நாங்கள் பயன்படுத்துவதில்லை. இரண்டு ஆப்களிலும் விளம்பரமோ விளம்பர / அனலிட்டிக்ஸ் டிராக்கர்களோ இல்லை.</p>
+  <p>முகவரியில் “என் தற்போதைய இடத்தைப் பயன்படுத்து” தட்டும்போது அல்லது Slick-ஐத் திறக்கும்போது (வாடிக்கையாளர்) அல்லது “கடையின் இடத்தை அமை” (கடை) தட்டும்போது, அல்லது ரைடர் ஆர்டரை “டெலிவரி ஆகவில்லை” எனக் குறிக்கும்போது மட்டுமே உங்கள் இருப்பிடத்தைப் படிக்கிறோம், பின்னணியில் ஒருபோதும் இல்லை. டெலிவரி தூரத்தைக் கணக்கிடவும் ரைடருக்கு வழி காட்டவும் மட்டுமே அது. Slick மைக்ரோஃபோனைப் பயன்படுத்துவதில்லை. Slick சாட் உங்கள் போனிலேயே பதில் சொல்கிறது; அதில் நீங்கள் தட்டச்சு செய்வது எங்களுக்கு அனுப்பப்படுவதில்லை. நீங்கள் அனுமதித்தால் மட்டுமே அறிவிப்புகள் காட்டப்படும். உங்கள் தொடர்புகளை நாங்கள் பயன்படுத்துவதில்லை. இரண்டு ஆப்களிலும் விளம்பரமோ விளம்பர / அனலிட்டிக்ஸ் டிராக்கர்களோ இல்லை.</p>
 
   <h2>எதற்குப் பயன்படுத்துகிறோம்</h2>
   <ul>
@@ -153,7 +161,7 @@
   <ul>
     <li><b>பார்ட்னர் கடைகளுக்கு</b> விலை சொல்வதற்காக உங்கள் ஆர்டரில் உள்ள பொருட்களும் டெலிவரி பகுதியும் தெரியும்; பேக் செய்யும் கடைக்கும் அதே தெரியும். உங்கள் பெயர், எண், தெரு கடைகளுக்குத் தெரியாது.</li>
     <li>டெலிவரி செய்யும் <b>ரைடருக்கு</b> உங்கள் பெயர், நீங்கள் உள்நுழைந்த போன் எண், முகவரி, வாங்க வேண்டிய தொகை தெரியும்; அவர் டெலிவரி OTP-ஐச் சரிபார்ப்பார். உங்கள் எண்ணும் தெருவும் உங்கள் ஆர்டரை எடுக்கும் ரைடருக்கு மட்டுமே தெரியும். ரைடர் வழியில் இருக்கும்போது அவரது எண் உங்களுக்குத் தெரியும்.</li>
-    <li>தரவு <b>Supabase</b>-ல் (கிளவுட் டேட்டாபேஸ், உள்நுழைவு) சேமிக்கப்படுகிறது; SMS குறியீடுகள் ஒரு SMS சேவை மூலம் அனுப்பப்படுகின்றன. சேவையை இயக்க மட்டுமே அவர்கள் இதைப் பயன்படுத்துவார்கள்.</li>
+    <li>தரவு <b>Supabase</b>-ல் (கிளவுட் டேட்டாபேஸ், உள்நுழைவு) சேமிக்கப்படுகிறது; அறிவிப்புகள் <b>Google Firebase Cloud Messaging</b> மூலம் வருகின்றன; SMS குறியீடுகள் ஒரு SMS சேவை மூலம் அனுப்பப்படுகின்றன. சேவையை இயக்க மட்டுமே அவர்கள் இதைப் பயன்படுத்துவார்கள்.</li>
   </ul>
   <p>உங்கள் தரவை நாங்கள் விற்பதில்லை, விளம்பரதாரர்களுடன் பகிர்வதில்லை.</p>
 
@@ -161,7 +169,7 @@
   <p>தரவு குறியாக்கப்பட்ட இணைப்புகள் (HTTPS) மூலம் அனுப்பப்படுகிறது. ஒவ்வொருவரும் தங்கள் சுயவிவரத்தையும் ஆர்டர்களையும் மட்டுமே பார்க்க முடியும்; இந்த விதிகள் சர்வரில் கட்டுப்படுத்தப்படுகின்றன.</p>
 
   <h2>எவ்வளவு காலம் வைத்திருப்போம்</h2>
-  <p>உங்களுக்குக் கணக்கு இருக்கும் வரை. கணக்கை நீக்கினால் உங்கள் விவரங்கள் நீக்கப்படும்; பழைய ஆர்டர்கள் அவை இல்லாமல் வைக்கப்படும்.</p>
+  <p>உங்களுக்குக் கணக்கு இருக்கும் வரை. கணக்கை நீக்கினால் உங்கள் விவரங்கள் நீக்கப்படும்; பழைய ஆர்டர்கள் அவை இல்லாமல் வைக்கப்படும். பழைய ஆர்டர்களின் மேப் இடம் டெலிவரி சரிபார்ப்புக்காக நீக்கிய பின் 30 நாட்கள் வைக்கப்பட்டு, பிறகு அழிக்கப்படும்.</p>
 
   <h2>உங்கள் கணக்கை நீக்க</h2>
   <div class="note">
